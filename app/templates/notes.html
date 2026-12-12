@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Notes{% endblock %}
+
+{% block content %}
+
+    <h2>My Notes</h2>
+
+    <a href="{{ url_for('auth.create_note') }}">Create a new note</a>
+
+    {% for note in notes %}
+        <div>
+            <h3>{{ note[1] }}</h3>
+            <p>{{ note[2] }}</p>
+
+            <a href="{{ url_for('auth.edit_note', note_id=note[0]) }}">
+                Edit
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('auth.delete_note', note_id=note[0]) }}">
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+                <button type="submit">Delete</button>
+            </form>
+        </div>
+    {% else %}
+        <p>You haven't created any notes yet.</p>
+    {% endfor %}
+
+{% endblock %}
